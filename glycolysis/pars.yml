@@ -1,0 +1,84 @@
+#if not indicated otherwise, conc unit is mM
+
+glucose_import: # N glut4 modulate Vmax
+  vmax_in: 0.3
+  g_ext: 5.0 # blood glucose (mM)
+  km_in: 5.0
+  k_insert: 0.5
+  k_internalise: 0.15
+  N_glut_total: 1.0
+
+hk:
+  vmax_hk: 1.0
+  km_hk: 0.5
+  km_atp: 0.1
+  ki_g6p: 0.003
+  # g6p: physiological value report around 0.05 mM
+  # here: setting stronger inhibition parameter to reflect g6p sinks other than glycolysis (PPP, glycogenesis)
+  hill_g6p: 1.0 # neg feedback
+
+pfk1:
+  vmax: 4.0
+  km: 0.1
+  km_atp: 0.1 # atp is substrate
+  ki_atp: 10. # atp allosteric inhib
+  ka_amp: 0.5 # amp as coarse surrogate for adenylate pool (allosteric act)
+  ki_citrate: 10. # allosteric inhibitor
+  pH_half: 6.9 # ph at which pfk1 activity is reduced to 50% (h+ as inhibitor)
+  hill_pH: 2.0 #(h+ as inhibitor)
+
+gpdh:
+  vmax: 0.5 # mM/s
+  km_triose: 0.05
+  km_nad: 0.05
+
+pk: # in muscle: constitutively active and NOT strongly allosterically regulated (unlike PKM2 in liver/cancer)
+  vmax: 10 # mM/s
+  km: 0.05
+  ka_f16bp:  0.1 #10
+  ki_atp: 10 # atp inhibition primarily at pfk level, othewise triose pool builds up
+
+ldh:
+  vmax_f: 20
+  vmax_r: 0.1
+  km_pyr: 0.1
+  km_nadh: 0.1
+  km_lactate: 1
+  km_nad: 1
+
+lactate_export:
+  vmax: 10 # max export speed
+  km: 1 # export rate (mm sat)
+  k_lin: 0.0 # export rate (linear)
+  blood_rest: 0.1 # blood conc at rest (mM)
+
+redox:
+  NAD_total: 1 # mM
+  vmax_ox: 0. # lumped, extra-ldh recycling (tca, shuttles...)
+  km_ox: 0.05 # lumped, extra-ldh recycling
+
+energy:
+  yield_atp_gly: 2.0 # deprec! net atp production of glycolysis unit flux
+  A_total: 5.5 # total adenylate pool
+  k_atp_demand_base: 0.4 # depr! baseline atp demand
+  k_atp_demand_ex: 2.0 # activity-dependent demand (>=1) (mM/time)
+
+signal:
+  demand_baseline: 1.0
+  demand_amp: 1. # amplification factor
+  demand_t_on: 40.0 # start index (maps to time)
+  demand_t_off: 50.0 # stop index (maps to time)
+
+acid:
+  ph_rest: 7.1
+  beta_ph: 0.25  # acid -> pH drop scaling
+  ph_min: 6.3 # flooring/ceiling
+  ph_max: 7.2 # flooring/ceiling
+  alpha_gly: 0.15   # glycolytic acid contribution
+  alpha_atp: 0.08   # ATP demand acid contribution (
+  k_acid_clear: 0.2   # recovery / buffering / export
+
+# other signals required to model regulation
+citrate_rest: 0.02
+tca_pyr: 0.0 # pyruvate sink TCA
+k_sink: 0.0 # global sink estimate for devel
