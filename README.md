@@ -22,7 +22,7 @@ The model represents a simplified, steady-state approximation of muscular metabo
    Intracellular glucose is metabolised through glycolysis, incorporating key regulatory steps (e.g. HK, PFK-1).
 
 3. **Energy turnover**  
-   ATP production is coupled to glycolytic flux and NAD/NADH redox system.
+   ATP production is coupled to glycolytic flux, NAD/NADH redox system and pH.
 
 4. **Lactate formation**  
    End products of glycolysis are converted to lactate, representing anaerobic energy metabolism.
@@ -44,15 +44,9 @@ The model represents a simplified, steady-state approximation of muscular metabo
 - Investigate sensitivity of regulatory steps (e.g. feedback inhibition)  
 - Provide a transparent and extensible framework for hypothesis testing in energy metabolism  
 
-## Future Directions
-
-- Parameter estimation and optimisation against experimental data
-- Bayesian formulation using parameter distributions instead of fixed point estimates
-- Aerobic / TCA cycle and system-level extension (e.g. mitochondria, Cori cycle)  
-- Integration with experimental metabolomics data  
-
 ## Scope
 
-This is a conceptual and computational model, not intended as a fully validated physiological representation. The focus is on interpretability, flexibility, and exploration of system behaviour.
+This is a conceptual and computational model, not intended as a fully validated physiological representation. 
+The focus is on interpretability, flexibility, and exploration of system behaviour.
 
 ---

@@ -22,6 +22,7 @@ class GlycolysisModel:
         return p.demand_amp if p.demand_t_on <= t < p.demand_t_off else p.demand_baseline
 
     def rhs(self, t, y):
+        '''defining integration routine for single time point'''
         N_glut_mem, g_in, g6p, f16bp, atp, acid, triose_pool, pep, pyruvate, nadh, lactate = y
 
         N_glut_mem = max(N_glut_mem, 0.0)
@@ -169,11 +170,11 @@ class GlycolysisModel:
 
         # print(f"pd: {ph}, dATP_dt: {dATP_dt}, v_atp_demand: {v_atp_demand}, v_atp_prod: {v_atp_prod}")
         # print(f"pd: {ph}, ")
-        print(
-            f"t={t:.4f}, "
-            f"atp={atp:.4f}, g6p={g6p:.4f}, f16bp={f16bp:.4f}, triose={triose_pool:.4f}, "
-            f"pep={pep:.4f}, pyr={pyruvate:.4f}, nadh={nadh:.4f}, lac={lactate:.4f}, "
-            f"v_pfk={v_pfk:.4f}, v_pk={v_pk:.4f}, v_ldh={v_ldh:.4f}"
-        )
+        # print(
+        #     f"t={t:.4f}, "
+        #     f"atp={atp:.4f}, g6p={g6p:.4f}, f16bp={f16bp:.4f}, triose={triose_pool:.4f}, "
+        #     f"pep={pep:.4f}, pyr={pyruvate:.4f}, nadh={nadh:.4f}, lac={lactate:.4f}, "
+        #     f"v_pfk={v_pfk:.4f}, v_pk={v_pk:.4f}, v_ldh={v_ldh:.4f}"
+        # )
 
         return [dN_glut_mem_dt, dG_pool_dt, dG6P_dt, dF16BP_dt, dATP_dt, dAcid_dt, dTriose_dt, dPEP_dt, dPuruvate_dt, dNADH_dt, dLactate_dt]

@@ -1,21 +1,21 @@
 #if not indicated otherwise, conc unit is mM
 
 glucose_import: # N glut4 modulate Vmax
-  vmax_in: 0.3
+  vmax_in: 0.3 # max transport rate glut4 transport
   g_ext: 5.0 # blood glucose (mM)
-  km_in: 5.0
-  k_insert: 0.5
-  k_internalise: 0.15
-  N_glut_total: 1.0
+  km_in: 5.0 # michaelis constant
+  k_insert: 0.5 # rate constant glut4 membrane insertion
+  k_internalise: 0.15 # rate constant glut4 internalisation
+  N_glut_total: 1.0 # total glut4 pool (normalised)
 
 hk:
   vmax_hk: 1.0
   km_hk: 0.5
   km_atp: 0.1
-  ki_g6p: 0.003
+  ki_g6p: 0.003 # inhibition constant
   # g6p: physiological value report around 0.05 mM
   # here: setting stronger inhibition parameter to reflect g6p sinks other than glycolysis (PPP, glycogenesis)
-  hill_g6p: 1.0 # neg feedback
+  hill_g6p: 1.0 # Hill coefficient / cooperativity nb
 
 pfk1:
   vmax: 4.0
@@ -25,7 +25,7 @@ pfk1:
   ka_amp: 0.5 # amp as coarse surrogate for adenylate pool (allosteric act)
   ki_citrate: 10. # allosteric inhibitor
   pH_half: 6.9 # ph at which pfk1 activity is reduced to 50% (h+ as inhibitor)
-  hill_pH: 2.0 #(h+ as inhibitor)
+  hill_pH: 2.0 # (h+ as inhibitor)
 
 gpdh:
   vmax: 0.5 # mM/s
